@@ -19,11 +19,6 @@ export default function Navbar() {
     <header className="sticky top-0 z-30 border-b border-[#DCE5E9] bg-[#FFFFFF]">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-y-3 px-6 py-3.5">
         <Link to="/" className="flex items-center gap-2.5">
-          <img
-            src="/logo.png"
-            alt="Tiffin Loop"
-            className="h-9 w-auto shrink-0 rounded-lg object-contain"
-          />
           <div className="flex flex-col">
             <div className="font-display flex items-baseline gap-1 text-[22px] font-bold leading-[22px] tracking-[-0.55px]">
               <span className="text-[#162447]">Tiffin</span>
