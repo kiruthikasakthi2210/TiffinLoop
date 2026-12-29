@@ -72,6 +72,21 @@ export default function LoginPage() {
             Create an account
           </Link>
         </p>
+
+        <div className="mt-4 border-t border-[#DCE5E9] pt-4 text-center">
+          <a
+            href={`${(
+              import.meta.env.VITE_API_URL ||
+              import.meta.env.VITE_API_BASE_URL ||
+              "https://tiffinloop-o47s.onrender.com/api"
+            ).replace(/\/api\/?$/, "")}/admin/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-[#5C6B73] transition hover:text-[#1E4D5C] hover:underline"
+          >
+            Admin Login →
+          </a>
+        </div>
       </div>
     </div>
   );

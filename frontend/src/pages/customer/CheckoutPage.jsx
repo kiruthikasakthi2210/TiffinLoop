@@ -138,18 +138,18 @@ export default function CheckoutPage() {
           </label>
 
           {quote && (
-            <div className="space-y-2 border-t border-slate-200 pt-4 text-sm">
+            <div className="space-y-2 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm">
               <div className="flex justify-between text-[#5C6B73]">
                 <span>Plan Total</span>
                 <span>{formatPaise(quote.total_paise)}</span>
               </div>
-              <div className="flex justify-between text-[#4A8E9E]">
+              <div className="flex justify-between text-[#0E7C7B]">
                 <span>Meal Credits Applied</span>
                 <span>- {formatPaise(quote.credits_used_paise)}</span>
               </div>
-              <div className="flex justify-between text-base font-bold text-[#1A252C]">
+              <div className="flex justify-between border-t border-sky-200 pt-2 text-base font-bold text-[#1A252C]">
                 <span>Payable Now</span>
-                <span>{formatPaise(quote.payable_paise)}</span>
+                <span className="text-sky-700">{formatPaise(quote.payable_paise)}</span>
               </div>
             </div>
           )}
@@ -157,7 +157,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting || !quote}
-            className="w-full rounded-xl bg-[#1E4D5C] py-3 text-sm font-semibold text-white hover:bg-[#163a45] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#0EA5E9] py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-600 disabled:opacity-60"
           >
             {submitting
               ? "Processing..."
@@ -165,6 +165,32 @@ export default function CheckoutPage() {
               ? "Confirm with Meal Credits"
               : `Pay ${formatPaise(quote?.payable_paise)}`}
           </button>
+
+          <div className="pt-2 text-center">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#5C6B73]">
+              Secured payment options
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1A73E8]">
+                GPay
+              </span>
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#5F259F]">
+                PhonePe
+              </span>
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#00BAF2]">
+                Paytm
+              </span>
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1E4D5C]">
+                UPI
+              </span>
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1A1F71]">
+                Visa / Mastercard
+              </span>
+              <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#072654]">
+                Razorpay
+              </span>
+            </div>
+          </div>
         </form>
       </div>
     </div>
