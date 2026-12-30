@@ -17,7 +17,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen bg-[#FFFBF7] text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <div className="min-h-screen bg-[#FAF7F2] text-[#1F2421] dark:bg-[#121513] dark:text-[#FAF7F2]">
           <Navbar />
           <Routes>
             <Route path="/" element={<WelcomePage />} />
