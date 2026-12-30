@@ -38,16 +38,16 @@ export default function ExploreChefsPage() {
   return (
     <div className="mx-auto max-w-[1360px] px-6 py-8">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#1A252C]">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#1A252C] dark:text-white">
           Verified Home-Chefs Near You
         </h1>
-        <p className="mt-1 text-sm text-[#5C6B73]">
+        <p className="mt-1 text-sm text-[#5C6B73] dark:text-slate-300">
           Freshly cooked daily tiffins in your neighborhood with flexible 9 PM pause carry-forward.
         </p>
       </div>
 
       {/* Discovery & Filter Bar */}
-      <div className="mt-5 rounded-2xl border border-[#DCE5E9] bg-[#FFFFFF] p-4 shadow-xs">
+      <div className="mt-5 rounded-2xl border border-[#DCE5E9] bg-[#FFFFFF] p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <MapPin className="absolute left-3.5 top-2.5 h-4 w-4 text-[#5C6B73]" />
@@ -56,7 +56,7 @@ export default function ExploreChefsPage() {
               placeholder="Search home-chefs by pincode (e.g. 641001)"
               value={pincode}
               onChange={(e) => setPincode(e.target.value)}
-              className="w-full rounded-xl border border-[#DCE5E9] bg-[#F8FAFB] py-2 pl-10 pr-4 text-sm text-[#1A252C] placeholder:text-[#5C6B73] focus:border-[#1E4D5C] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#DCE5E9] bg-[#F8FAFB] py-2 pl-10 pr-4 text-sm text-[#1A252C] placeholder:text-[#5C6B73] focus:border-[#1E4D5C] focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
           <button
@@ -125,11 +125,11 @@ export default function ExploreChefsPage() {
             <Link
               key={chef.id}
               to={`/customer/chefs/${chef.id}`}
-              className="flex flex-col justify-between rounded-2xl border border-[#DCE5E9] bg-[#FFFFFF] p-6 shadow-xs transition hover:border-[#1E4D5C]"
+              className="flex flex-col justify-between rounded-2xl border border-[#DCE5E9] bg-[#FFFFFF] p-6 shadow-xs transition hover:border-[#1E4D5C] dark:border-slate-800 dark:bg-slate-900"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-display text-lg font-bold text-[#1A252C]">
+                  <h2 className="font-display text-lg font-bold text-[#1A252C] dark:text-white">
                     {chef.kitchen_name}
                   </h2>
                   {chef.average_rating && (
