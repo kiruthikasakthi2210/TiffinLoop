@@ -50,17 +50,13 @@ export default function ChefDashboardPage() {
     summary?.by_diet?.reduce((acc, item) => acc + (item.total_portions || 0), 0) || 0;
 
   return (
-    <div>
-      <section className="border-b border-orange-100 bg-gradient-to-r from-orange-50 via-amber-50/70 to-teal-50 px-6 py-8">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="text-2xl font-extrabold text-slate-900">Home-Chef Kitchen Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Today&apos;s cooking summary and live order dispatch.
-          </p>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-6 py-8">
+    <div className="mx-auto max-w-[1360px] px-6 py-8">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-[#1A252C]">Daily Prep Summary</h1>
+        <p className="mt-1 text-sm text-[#5C6B73]">
+          Today&apos;s cooking summary and live order dispatch.
+        </p>
+      </div>
 
       {error && (
         <div className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>
@@ -145,7 +141,6 @@ export default function ChefDashboardPage() {
           </div>
         </>
       )}
-      </div>
     </div>
   );
 }
