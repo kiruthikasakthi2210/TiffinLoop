@@ -36,40 +36,35 @@ export default function ExploreChefsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1360px] px-6 py-8">
-      <div>
-        <h1 className="text-[28px] font-bold tracking-tight text-[#1A252C]">
-          Discover Home Kitchens
-        </h1>
-        <p className="mt-1 text-sm text-[#5C6B73]">
-          Verified neighborhood home chefs delivering fresh tiffins in your pincode.
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl px-4 py-8">
+      <h1 className="text-2xl font-bold text-gray-900">Explore Home Kitchens</h1>
+      <p className="mt-1 text-sm text-gray-600">
+        Find verified home chefs delivering fresh tiffins in your pincode.
+      </p>
 
-      {/* Discovery & Filter Bar */}
-      <div className="mt-5 rounded-2xl border border-[#DCE5E9] bg-[#FFFFFF] p-5 shadow-xs">
+      <div className="mt-5 rounded-lg border border-gray-200 bg-white p-4">
         <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <MapPin className="absolute left-3.5 top-2.5 h-5 w-5 text-[#5C6B73]" />
+            <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Search home-chefs by pincode (e.g. 641001)"
+              placeholder="Search by pincode (e.g. 641001)"
               value={pincode}
               onChange={(e) => setPincode(e.target.value)}
-              className="h-10 w-full rounded-xl border border-[#DCE5E9] bg-[#F8FAFB] pl-10 pr-4 text-sm text-[#1A252C] placeholder:text-[#5C6B73] focus:border-[#1E4D5C] focus:bg-white focus:outline-none"
+              className="w-full rounded-md border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-sky-600 focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="flex h-10 items-center justify-center gap-2 rounded-xl bg-[#1E4D5C] px-6 text-sm font-semibold text-white transition hover:bg-[#163a45]"
+            className="flex items-center justify-center gap-1.5 rounded-md bg-sky-600 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-700"
           >
             <Search className="h-4 w-4" />
             Search
           </button>
         </form>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#DCE5E9] pt-4 text-xs">
-          <span className="font-semibold text-[#5C6B73]">Diet:</span>
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-gray-200 pt-3 text-xs">
+          <span className="font-medium text-gray-500">Diet:</span>
           {[
             { label: "All", value: "" },
             { label: "Veg", value: "VEG" },
@@ -80,17 +75,17 @@ export default function ExploreChefsPage() {
               key={opt.label}
               type="button"
               onClick={() => setDiet(opt.value)}
-              className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
+              className={`rounded-md px-3 py-1 font-medium ${
                 diet === opt.value
-                  ? "bg-[#1E4D5C] text-white"
-                  : "border border-[#DCE5E9] bg-[#F1F5F7] text-[#1A252C] hover:bg-[#E6F2F4]"
+                  ? "bg-sky-600 text-white"
+                  : "border border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100"
               }`}
             >
               {opt.label}
             </button>
           ))}
 
-          <span className="ml-2 font-semibold text-[#5C6B73]">Meal:</span>
+          <span className="ml-2 font-medium text-gray-500">Meal:</span>
           {[
             { label: "All", value: "" },
             { label: "Breakfast", value: "BREAKFAST" },
@@ -101,10 +96,10 @@ export default function ExploreChefsPage() {
               key={opt.label}
               type="button"
               onClick={() => setMealType(opt.value)}
-              className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
+              className={`rounded-md px-3 py-1 font-medium ${
                 mealType === opt.value
-                  ? "bg-[#1E4D5C] text-white"
-                  : "border border-[#DCE5E9] bg-[#F1F5F7] text-[#1A252C] hover:bg-[#E6F2F4]"
+                  ? "bg-sky-600 text-white"
+                  : "border border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100"
               }`}
             >
               {opt.label}
@@ -114,38 +109,36 @@ export default function ExploreChefsPage() {
       </div>
 
       {loading ? (
-        <div className="py-16 text-center text-sm text-[#5C6B73]">Loading kitchens...</div>
+        <div className="py-12 text-center text-sm text-gray-500">Loading kitchens...</div>
       ) : chefs.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-[#DCE5E9] bg-white p-10 text-center text-sm text-[#5C6B73]">
+        <div className="mt-6 rounded-lg border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
           No verified home chefs found for the selected filters.
         </div>
       ) : (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {chefs.map((chef) => (
             <Link
               key={chef.id}
               to={`/customer/chefs/${chef.id}`}
-              className="flex flex-col justify-between rounded-2xl border border-[#DCE5E9] bg-[#FFFFFF] p-6 shadow-xs transition hover:border-[#1E4D5C]"
+              className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-5 hover:border-sky-600"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-lg font-bold text-[#1A252C]">{chef.kitchen_name}</h2>
+                  <h2 className="text-base font-bold text-gray-900">{chef.kitchen_name}</h2>
                   {chef.average_rating && (
-                    <span className="flex items-center gap-1 rounded-full bg-[#E6F2F4] px-2.5 py-0.5 text-xs font-semibold text-[#1E4D5C]">
-                      <Star className="h-3.5 w-3.5 fill-[#1E4D5C]" />
+                    <span className="flex items-center gap-1 rounded bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700">
+                      <Star className="h-3 w-3 fill-sky-600 text-sky-600" />
                       {chef.average_rating}
                     </span>
                   )}
                 </div>
-                <p className="mt-2 line-clamp-2 text-sm text-[#5C6B73]">
+                <p className="mt-1.5 line-clamp-2 text-sm text-gray-600">
                   {chef.bio || "Freshly prepared home-cooked tiffin meals."}
                 </p>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-[#DCE5E9] pt-3.5 text-xs text-[#5C6B73]">
-                <span className="rounded-full bg-[#F1F5F7] px-2.5 py-1 font-medium text-[#1A252C]">
-                  Pincode: {chef.service_pincode}
-                </span>
-                <span className="font-semibold text-[#0E7C7B]">View Menu & Plans →</span>
+              <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-xs text-gray-500">
+                <span>Pincode: {chef.service_pincode}</span>
+                <span className="font-semibold text-sky-600">View Menu →</span>
               </div>
             </Link>
           ))}

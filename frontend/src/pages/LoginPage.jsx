@@ -25,55 +25,55 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-14">
-      <div className="rounded-2xl bg-[#FFFFFF] p-8 shadow-sm ring-1 ring-slate-200">
-        <h1 className="text-2xl font-bold text-[#1A252C]">Sign in to Tiffin Loop</h1>
-        <p className="mt-1 text-sm text-[#5C6B73]">
-          Welcome back! Enter your credentials to continue.
-        </p>
+    <div className="mx-auto max-w-md px-4 py-12">
+      <div className="rounded-lg border border-gray-200 bg-white p-6">
+        <h1 className="text-xl font-bold text-gray-900">Sign in to TiffinLoop</h1>
+        <p className="mt-1 text-sm text-gray-600">Enter your credentials to continue.</p>
 
         {error && (
-          <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>
+          <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            {error}
+          </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#1A252C]">Username</label>
+            <label className="block text-sm font-medium text-gray-700">Username</label>
             <input
               type="text"
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1E4D5C] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1A252C]">Password</label>
+            <label className="block text-sm font-medium text-gray-700">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1E4D5C] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#1E4D5C] py-2.5 text-sm font-semibold text-white hover:bg-[#163a45] disabled:opacity-60"
+            className="w-full rounded-md bg-sky-600 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-60"
           >
             {submitting ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[#5C6B73]">
-          New to Tiffin Loop?{" "}
-          <Link to="/register" className="font-semibold text-[#1E4D5C] hover:underline">
+        <p className="mt-5 text-center text-sm text-gray-600">
+          New to TiffinLoop?{" "}
+          <Link to="/register" className="font-semibold text-sky-600 hover:underline">
             Create an account
           </Link>
         </p>
 
-        <div className="mt-4 border-t border-[#DCE5E9] pt-4 text-center">
+        <div className="mt-4 border-t border-gray-200 pt-4 text-center">
           <a
             href={`${(
               import.meta.env.VITE_API_URL ||
@@ -82,7 +82,7 @@ export default function LoginPage() {
             ).replace(/\/api\/?$/, "")}/admin/`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#5C6B73] transition hover:text-[#1E4D5C] hover:underline"
+            className="text-xs font-medium text-gray-500 hover:text-gray-800 hover:underline"
           >
             Admin Login →
           </a>

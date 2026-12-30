@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ChefHat, LogOut, ShoppingBag, UtensilsCrossed, Wallet } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
@@ -11,98 +11,63 @@ export default function Navbar() {
     navigate("/login");
   };
 
-  const initials = user?.username
-    ? user.username.slice(0, 2).toUpperCase()
-    : "TL";
-
   return (
-    <header className="sticky top-0 z-30 border-b border-[#DCE5E9] bg-[#FFFFFF]">
-      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-y-3 px-6 py-3.5">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex flex-col">
-            <div className="font-display flex items-baseline gap-1 text-[22px] font-bold leading-[22px] tracking-[-0.55px]">
-              <span className="text-[#162447]">Tiffin</span>
-              <span className="text-[#0E7C7B]">Loop</span>
-            </div>
-            <span className="text-[12px] font-semibold leading-[14px] tracking-[0.2px] text-[#5C6B73]">
-              Hyperlocal Home Meals
-            </span>
-          </div>
+    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <Link to="/" className="text-lg font-bold tracking-tight text-gray-900">
+          TiffinLoop
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+        <nav className="flex items-center gap-4 text-sm font-medium">
           {!user && (
             <>
-              <Link
-                to="/login"
-                className="rounded-full border border-[#DCE5E9] bg-[#F1F5F7] px-4 py-2 text-[#1A252C] transition hover:bg-[#E6F2F4] hover:text-[#1E4D5C]"
-              >
+              <Link to="/login" className="text-gray-600 hover:text-gray-900">
                 Login
               </Link>
               <Link
                 to="/register"
-                className="rounded-full bg-[#1E4D5C] px-5 py-2 text-white transition hover:bg-[#163a45]"
+                className="rounded-md bg-sky-600 px-3.5 py-1.5 text-white hover:bg-sky-700"
               >
-                Get Started
+                Register
               </Link>
             </>
           )}
 
           {user?.role === "CUSTOMER" && (
             <>
-              <Link
-                to="/customer"
-                className="rounded-full border border-[#DCE5E9] bg-[#F1F5F7] px-3.5 py-1.5 text-[#1A252C] transition hover:bg-[#E6F2F4] hover:text-[#1E4D5C]"
-              >
+              <Link to="/customer" className="text-gray-600 hover:text-gray-900">
                 Explore Chefs
               </Link>
-              <Link
-                to="/customer/orders"
-                className="flex items-center gap-1.5 rounded-full bg-[#E6F2F4] px-3.5 py-1.5 text-[#1E4D5C] transition hover:bg-[#d5eaee]"
-              >
-                <ShoppingBag className="h-3.5 w-3.5" />
+              <Link to="/customer/orders" className="text-gray-600 hover:text-gray-900">
                 My Orders
               </Link>
-              <Link
-                to="/customer/wallet"
-                className="flex items-center gap-1.5 rounded-full border border-[#DCE5E9] bg-[#F1F5F7] px-3.5 py-1.5 text-[#1A252C] transition hover:bg-[#E6F2F4] hover:text-[#1E4D5C]"
-              >
-                <Wallet className="h-3.5 w-3.5 text-[#0E7C7B]" />
-                Credits
+              <Link to="/customer/wallet" className="text-gray-600 hover:text-gray-900">
+                Wallet
               </Link>
             </>
           )}
 
           {user?.role === "HOME_CHEF" && (
             <>
-              <Link
-                to="/chef"
-                className="flex items-center gap-1.5 rounded-full bg-[#E6F2F4] px-3.5 py-1.5 text-[#1E4D5C] transition hover:bg-[#d5eaee]"
-              >
-                <ChefHat className="h-3.5 w-3.5" />
-                Kitchen Dashboard
+              <Link to="/chef" className="text-gray-600 hover:text-gray-900">
+                Dashboard
               </Link>
-              <Link
-                to="/chef/menu"
-                className="rounded-full border border-[#DCE5E9] bg-[#F1F5F7] px-3.5 py-1.5 text-[#1A252C] transition hover:bg-[#E6F2F4] hover:text-[#1E4D5C]"
-              >
+              <Link to="/chef/menu" className="text-gray-600 hover:text-gray-900">
                 Menu
               </Link>
             </>
           )}
 
           {user && (
-            <div className="flex items-center gap-2 rounded-full border border-[#DCE5E9] bg-[#F1F5F7] py-1 pl-1.5 pr-3">
-              <div className="font-display flex h-7 w-7 items-center justify-center rounded-full bg-[#1E4D5C] text-[11px] font-bold text-white">
-                {initials}
-              </div>
-              <span className="text-[#1A252C]">{user.username}</span>
+            <div className="flex items-center gap-3 border-l border-gray-200 pl-4">
+              <span className="text-xs text-gray-500">{user.username}</span>
               <button
                 onClick={handleLogout}
                 title="Logout"
-                className="ml-1 text-[#5C6B73] transition hover:text-[#1E4D5C]"
+                className="flex items-center gap-1 text-gray-600 hover:text-gray-900"
               >
-                <LogOut className="h-3.5 w-3.5" />
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">Logout</span>
               </button>
             </div>
           )}
