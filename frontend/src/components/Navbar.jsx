@@ -26,23 +26,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-30 border-b border-[#1f3a2e] bg-[#14261E] text-white shadow-sm dark:border-slate-800 dark:bg-[#0D1411]">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-y-3 px-6 py-3.5">
         <Link to="/" className="flex items-center gap-2.5 no-underline">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E4D5C] text-[#5EEAD4]">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-5 w-5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-              <rect x="5" y="6" width="14" height="5" rx="1.5" />
-              <rect x="5" y="11" width="14" height="5" rx="1.5" />
-              <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
-            </svg>
-          </div>
+          <img
+            src="/imagelogo.png.png"
+            alt="TiffinLoop logo"
+            className="h-9 w-auto shrink-0 rounded-lg object-contain"
+          />
           <div className="flex flex-col">
             <h1 className="font-display flex items-baseline gap-1 text-[22px] font-bold leading-[22px] tracking-[-0.55px]">
               <span className="text-white">Tiffin</span>
