@@ -26,9 +26,9 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h1 className="text-xl font-bold text-gray-900">Sign in to TiffinLoop</h1>
-        <p className="mt-1 text-sm text-gray-600">Enter your credentials to continue.</p>
+      <div className="rounded-lg border border-gray-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <h1 className="text-xl font-bold text-gray-900 dark:text-white">Sign in to TiffinLoop</h1>
+        <p className="mt-1 text-sm text-gray-600 dark:text-slate-300">Enter your credentials to continue.</p>
 
         {error && (
           <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">

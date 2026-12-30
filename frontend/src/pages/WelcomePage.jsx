@@ -6,11 +6,11 @@ export default function WelcomePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
-      <div className="rounded-lg border border-gray-200 bg-white p-8">
-        <h1 className="text-3xl font-bold text-gray-900">
+      <div className="rounded-lg border border-gray-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
           Home-cooked tiffins, delivered daily.
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-gray-600">
+        <p className="mt-3 max-w-2xl text-base text-gray-600 dark:text-slate-300">
           Subscribe to verified neighborhood home chefs. Pause any meal before 9 PM IST
           and carry forward your credits automatically.
         </p>
