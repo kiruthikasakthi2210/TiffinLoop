@@ -36,9 +36,9 @@ export default function ExploreChefsPage() {
   };
 
   return (
-    <div>
+    <div className="min-h-[calc(100vh-57px)] bg-gradient-to-b from-orange-50/80 via-amber-50/30 to-sky-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       {/* Top Hero / Discovery Banner */}
-      <section className="border-b border-orange-100 bg-orange-50/70 px-6 py-10 dark:border-slate-800 dark:bg-slate-900">
+      <section className="px-6 pt-10 pb-6">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Explore Home Kitchens
@@ -116,12 +116,12 @@ export default function ExploreChefsPage() {
       </section>
 
       {/* Lower Content Section */}
-      <section className="bg-white px-6 py-8 dark:bg-slate-950">
+      <section className="px-6 pt-2 pb-12">
         <div className="mx-auto max-w-6xl">
           {loading ? (
             <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading kitchens...</div>
           ) : chefs.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+            <div className="rounded-2xl border border-white/60 bg-white/90 p-10 text-center text-sm text-slate-500 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-400">
               No verified home chefs found for the selected filters.
             </div>
           ) : (
@@ -130,29 +130,32 @@ export default function ExploreChefsPage() {
                 <Link
                   key={chef.id}
                   to={`/customer/chefs/${chef.id}`}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/60 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/90"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">{chef.kitchen_name}</h2>
-                      {chef.average_rating && (
-                        <span className="flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
-                          <Star className="h-3 w-3 fill-white text-white" />
-                          {chef.average_rating}
-                        </span>
-                      )}
+                  <div className="h-1.5 w-full bg-gradient-to-r from-orange-400 via-amber-400 to-teal-400" />
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">{chef.kitchen_name}</h2>
+                        {chef.average_rating && (
+                          <span className="flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                            <Star className="h-3 w-3 fill-white text-white" />
+                            {chef.average_rating}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">
+                        {chef.bio || "Freshly prepared home-cooked tiffin meals."}
+                      </p>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">
-                      {chef.bio || "Freshly prepared home-cooked tiffin meals."}
-                    </p>
-                  </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
-                    <span className="flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      FSSAI Verified · {chef.service_pincode}
-                    </span>
-                    <span className="font-semibold text-orange-600 dark:text-orange-400">View Menu →</span>
+                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
+                      <span className="flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                        FSSAI Verified · {chef.service_pincode}
+                      </span>
+                      <span className="font-semibold text-orange-600 dark:text-orange-400">View Menu →</span>
+                    </div>
                   </div>
                 </Link>
               ))}
