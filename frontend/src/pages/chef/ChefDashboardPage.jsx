@@ -65,32 +65,32 @@ export default function ChefDashboardPage() {
       ) : (
         <>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl bg-[#1E4D5C] p-5 text-white">
-              <p className="text-xs uppercase tracking-wide text-[#E6F2F4]">
+            <div className="rounded-lg border border-slate-200 border-l-4 border-l-sky-500 bg-white p-5">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
                 Total Meals to Cook
               </p>
-              <p className="mt-2 text-3xl font-bold">{totalMeals}</p>
+              <p className="mt-2 text-3xl font-bold text-slate-900">{totalMeals}</p>
             </div>
 
             {summary?.by_diet?.map((d) => (
               <div
                 key={d.menu_item__diet}
-                className="rounded-2xl bg-white p-5 ring-1 ring-slate-200"
+                className="rounded-lg border border-slate-200 border-l-4 border-l-emerald-500 bg-white p-5"
               >
-                <p className="text-xs uppercase tracking-wide text-[#5C6B73]">
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   {d.menu_item__diet} Meals
                 </p>
-                <p className="mt-2 text-3xl font-bold text-[#1A252C]">
+                <p className="mt-2 text-3xl font-bold text-slate-900">
                   {d.total_portions}
                 </p>
               </div>
             ))}
 
-            <div className="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
-              <p className="text-xs uppercase tracking-wide text-[#5C6B73]">
+            <div className="rounded-lg border border-slate-200 border-l-4 border-l-amber-500 bg-white p-5">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
                 Skipped Today
               </p>
-              <p className="mt-2 text-3xl font-bold text-[#4A8E9E]">
+              <p className="mt-2 text-3xl font-bold text-slate-900">
                 {summary?.skipped_count || 0}
               </p>
             </div>

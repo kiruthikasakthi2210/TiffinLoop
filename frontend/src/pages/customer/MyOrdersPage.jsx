@@ -5,6 +5,15 @@ import { formatPaise } from "../../utils/money";
 
 const STATUS_STEPS = ["SCHEDULED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
 
+const STATUS_BADGE = {
+  DELIVERED: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+  SKIPPED: "bg-amber-50 text-amber-700 border border-amber-200",
+  CANCELLED: "bg-rose-50 text-rose-700 border border-rose-200",
+  SCHEDULED: "bg-sky-50 text-sky-700 border border-sky-200",
+  PREPARING: "bg-sky-50 text-sky-700 border border-sky-200",
+  OUT_FOR_DELIVERY: "bg-sky-50 text-sky-700 border border-sky-200",
+};
+
 export default function MyOrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -93,7 +102,12 @@ export default function MyOrdersPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#E6F2F4] px-3 py-1 text-xs font-semibold text-[#1E4D5C]">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        STATUS_BADGE[order.status] ||
+                        "border border-slate-200 bg-slate-50 text-slate-700"
+                      }`}
+                    >
                       {order.status}
                     </span>
 

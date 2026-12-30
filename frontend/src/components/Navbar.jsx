@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { LogOut } from "lucide-react";
+import { ChefHat, Compass, LogIn, LogOut, ShoppingBag, User, Wallet } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
@@ -12,21 +12,27 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="text-lg font-bold tracking-tight text-gray-900">
-          TiffinLoop
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-xs">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <Link to="/" className="no-underline">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+            TiffinLoop
+          </h1>
         </Link>
 
-        <nav className="flex items-center gap-4 text-sm font-medium">
+        <nav className="flex flex-wrap items-center gap-2.5 text-sm font-medium">
           {!user && (
             <>
-              <Link to="/login" className="text-gray-600 hover:text-gray-900">
+              <Link
+                to="/login"
+                className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-white hover:bg-indigo-700"
+              >
+                <LogIn className="h-4 w-4" />
                 Login
               </Link>
               <Link
                 to="/register"
-                className="rounded-md bg-sky-600 px-3.5 py-1.5 text-white hover:bg-sky-700"
+                className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-slate-700 hover:bg-slate-100"
               >
                 Register
               </Link>
@@ -35,13 +41,25 @@ export default function Navbar() {
 
           {user?.role === "CUSTOMER" && (
             <>
-              <Link to="/customer" className="text-gray-600 hover:text-gray-900">
+              <Link
+                to="/customer"
+                className="flex items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-orange-600 hover:bg-orange-100"
+              >
+                <Compass className="h-4 w-4" />
                 Explore Chefs
               </Link>
-              <Link to="/customer/orders" className="text-gray-600 hover:text-gray-900">
+              <Link
+                to="/customer/orders"
+                className="flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-teal-700 hover:bg-teal-100"
+              >
+                <ShoppingBag className="h-4 w-4" />
                 My Orders
               </Link>
-              <Link to="/customer/wallet" className="text-gray-600 hover:text-gray-900">
+              <Link
+                to="/customer/wallet"
+                className="flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-700 hover:bg-emerald-100"
+              >
+                <Wallet className="h-4 w-4" />
                 Wallet
               </Link>
             </>
@@ -49,24 +67,34 @@ export default function Navbar() {
 
           {user?.role === "HOME_CHEF" && (
             <>
-              <Link to="/chef" className="text-gray-600 hover:text-gray-900">
+              <Link
+                to="/chef"
+                className="flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-teal-700 hover:bg-teal-100"
+              >
+                <ChefHat className="h-4 w-4" />
                 Dashboard
               </Link>
-              <Link to="/chef/menu" className="text-gray-600 hover:text-gray-900">
+              <Link
+                to="/chef/menu"
+                className="flex items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-orange-600 hover:bg-orange-100"
+              >
                 Menu
               </Link>
             </>
           )}
 
           {user && (
-            <div className="flex items-center gap-3 border-l border-gray-200 pl-4">
-              <span className="text-xs text-gray-500">{user.username}</span>
+            <div className="flex items-center gap-2 pl-1">
+              <span className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white">
+                <User className="h-3.5 w-3.5" />
+                {user.username}
+              </span>
               <button
                 onClick={handleLogout}
                 title="Logout"
-                className="flex items-center gap-1 text-gray-600 hover:text-gray-900"
+                className="flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Logout</span>
               </button>
             </div>
