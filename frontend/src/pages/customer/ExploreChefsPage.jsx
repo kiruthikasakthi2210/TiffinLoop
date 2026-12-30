@@ -38,16 +38,16 @@ export default function ExploreChefsPage() {
   return (
     <div>
       {/* Top Hero / Discovery Banner */}
-      <section className="border-b border-orange-100 bg-gradient-to-r from-orange-50 via-amber-50/70 to-teal-50 px-6 py-10">
+      <section className="border-b border-orange-100 bg-orange-50/70 px-6 py-10 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Explore Home Kitchens
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
             Verified neighborhood home chefs delivering fresh, homestyle tiffins in your pincode.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
                 <MapPin className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
@@ -56,7 +56,7 @@ export default function ExploreChefsPage() {
                   placeholder="Search by pincode (e.g. 641001)"
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-10 pr-3 text-sm text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-10 pr-3 text-sm text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-900"
                 />
               </div>
               <button
@@ -116,47 +116,49 @@ export default function ExploreChefsPage() {
       </section>
 
       {/* Lower Content Section */}
-      <section className="mx-auto max-w-6xl px-6 py-8">
-        {loading ? (
-          <div className="py-12 text-center text-sm text-slate-500">Loading kitchens...</div>
-        ) : chefs.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">
-            No verified home chefs found for the selected filters.
-          </div>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {chefs.map((chef) => (
-              <Link
-                key={chef.id}
-                to={`/customer/chefs/${chef.id}`}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h2 className="text-lg font-bold text-slate-900">{chef.kitchen_name}</h2>
-                    {chef.average_rating && (
-                      <span className="flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
-                        <Star className="h-3 w-3 fill-white text-white" />
-                        {chef.average_rating}
-                      </span>
-                    )}
+      <section className="bg-white px-6 py-8 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl">
+          {loading ? (
+            <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading kitchens...</div>
+          ) : chefs.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+              No verified home chefs found for the selected filters.
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {chefs.map((chef) => (
+                <Link
+                  key={chef.id}
+                  to={`/customer/chefs/${chef.id}`}
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">{chef.kitchen_name}</h2>
+                      {chef.average_rating && (
+                        <span className="flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                          <Star className="h-3 w-3 fill-white text-white" />
+                          {chef.average_rating}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">
+                      {chef.bio || "Freshly prepared home-cooked tiffin meals."}
+                    </p>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-600">
-                    {chef.bio || "Freshly prepared home-cooked tiffin meals."}
-                  </p>
-                </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
-                  <span className="flex items-center gap-1 font-medium text-emerald-700">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    FSSAI Verified · {chef.service_pincode}
-                  </span>
-                  <span className="font-semibold text-orange-600">View Menu →</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
+                    <span className="flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      FSSAI Verified · {chef.service_pincode}
+                    </span>
+                    <span className="font-semibold text-orange-600 dark:text-orange-400">View Menu →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );
