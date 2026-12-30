@@ -12,11 +12,12 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-xs">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link to="/" className="no-underline">
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-            TiffinLoop
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            <span className="text-slate-900">Tiffin</span>
+            <span className="text-orange-600">Loop</span>
           </h1>
         </Link>
 

@@ -3,7 +3,11 @@
 @layer base {
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #f9fafb;
-    color: #111827;
+    background-color: #FFFBF7;
+    color: #0f172a;
+  }
+
+  h1, h2, h3 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
   }
 }
