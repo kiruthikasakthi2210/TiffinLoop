@@ -29,7 +29,7 @@ export default function Navbar() {
           <img
             src="/imagelogo.png.png"
             alt="TiffinLoop logo"
-            className="h-9 w-auto shrink-0 rounded-lg object-contain"
+            className="h-10 w-10 shrink-0 rounded-full bg-[#FAF7F2] p-1 object-contain ring-2 ring-[#E5A93C]/60 shadow-sm"
           />
           <div className="flex flex-col">
             <h1 className="font-display flex items-baseline gap-1 text-[22px] font-bold leading-[22px] tracking-[-0.55px]">
