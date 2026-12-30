@@ -109,7 +109,7 @@ USE_TZ = True
 
 MEAL_CUTOFF_HOUR = int(os.getenv("MEAL_CUTOFF_HOUR", "21"))
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
