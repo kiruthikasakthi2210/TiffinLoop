@@ -1,13 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   BookOpen,
   ChefHat,
   Compass,
   LogOut,
-  Moon,
   ShoppingBag,
-  Sun,
   Wallet,
   X,
 } from "lucide-react";
@@ -42,13 +40,7 @@ const SAMPLE_MENU = [
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [dark, setDark] = useState(() => localStorage.getItem("theme") === "dark");
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
 
   const handleLogout = () => {
     logout();
@@ -201,15 +193,6 @@ export default function Navbar() {
                 </button>
               </div>
             )}
-
-            <button
-              type="button"
-              onClick={() => setDark((d) => !d)}
-              title={dark ? "Switch to light mode" : "Switch to dark mode"}
-              className="flex items-center justify-center rounded-full border border-[#143326]/20 bg-white p-2 text-[#143326] transition hover:bg-[#E6F2F4] dark:border-slate-700 dark:bg-slate-900 dark:text-amber-300"
-            >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
           </div>
         </div>
       </header>
