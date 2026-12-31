@@ -6,6 +6,13 @@ import { AuthProvider } from "./context/AuthContext";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import WelcomePage from "./pages/WelcomePage";
+import {
+  AboutPage,
+  BlogPage,
+  FaqPage,
+  LocationPage,
+  ServicesPage,
+} from "./pages/InfoPages";
 import ChefDashboardPage from "./pages/chef/ChefDashboardPage";
 import ChefMenuManagePage from "./pages/chef/ChefMenuManagePage";
 import ChefMenuPage from "./pages/customer/ChefMenuPage";
@@ -25,6 +32,48 @@ export default function App() {
             <Route path="/" element={<WelcomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+
+            {/* Auth-Gated Info Pages */}
+            <Route
+              path="/services"
+              element={
+                <ProtectedRoute>
+                  <ServicesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/location"
+              element={
+                <ProtectedRoute>
+                  <LocationPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/faq"
+              element={
+                <ProtectedRoute>
+                  <FaqPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/blog"
+              element={
+                <ProtectedRoute>
+                  <BlogPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <ProtectedRoute>
+                  <AboutPage />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Customer Routes */}
             <Route
