@@ -33,47 +33,12 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
-            {/* Auth-Gated Info Pages */}
-            <Route
-              path="/services"
-              element={
-                <ProtectedRoute>
-                  <ServicesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/location"
-              element={
-                <ProtectedRoute>
-                  <LocationPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/faq"
-              element={
-                <ProtectedRoute>
-                  <FaqPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/blog"
-              element={
-                <ProtectedRoute>
-                  <BlogPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/about"
-              element={
-                <ProtectedRoute>
-                  <AboutPage />
-                </ProtectedRoute>
-              }
-            />
+            {/* Public Info Pages */}
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/location" element={<LocationPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/about" element={<AboutPage />} />
 
             {/* Customer Routes */}
             <Route
