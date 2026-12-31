@@ -1,4 +1,41 @@
 import { Link } from "react-router-dom";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
+
+const TOP_SERVICES = [
+  "Homemade Breakfast Delivery",
+  "Lunch Delivery",
+  "Dinner Delivery",
+  "Pure Veg Meals",
+  "Non-Veg Meals",
+  "Weekly Meal Plans",
+  "Monthly Meal Plans",
+  "Office Lunch Delivery",
+  "Corporate Catering",
+  "Birthday Catering",
+  "Party Orders & Bulk Food",
+  "Festival Catering",
+  "Healthy Diet Meals",
+  "Kids Meals",
+];
+
+const DELIVERY_AREAS = [
+  "Saravanampatti",
+  "Kalapatti",
+  "Peelamedu",
+  "RS Puram",
+  "Vadavalli",
+  "Mallumichampatti",
+  "Ramanathapuram",
+  "Nanjundapuram",
+  "Vellalore",
+  "Chettipalayam",
+  "Podanur",
+  "Sundarapuram",
+  "Kuniyamuthur",
+  "Madukkarai",
+  "Kurichi",
+  "SIDCO Kurichi",
+];
 
 export default function Footer() {
   return (
@@ -9,15 +46,15 @@ export default function Footer() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0E7C7B]">Explore</h3>
             <ul className="mt-3 space-y-1.5 text-xs text-[#5C6B73]">
-              <li><Link to="/" className="hover:text-[#143326]">Home</Link></li>
-              <li><Link to="/about" className="hover:text-[#143326]">About</Link></li>
-              <li><Link to="/services" className="hover:text-[#143326]">All Services</Link></li>
-              <li><Link to="/location" className="hover:text-[#143326]">Delivery Locations</Link></li>
-              <li><Link to="/faq" className="hover:text-[#143326]">FAQ</Link></li>
-              <li><Link to="/blog" className="hover:text-[#143326]">Blog</Link></li>
-              <li><Link to="/faq" className="hover:text-[#143326]">Delivery Policy</Link></li>
-              <li><Link to="/faq" className="hover:text-[#143326]">Refund Policy</Link></li>
-              <li><Link to="/about" className="hover:text-[#143326]">Privacy Policy</Link></li>
+              <li><Link to="/" className="transition-colors hover:text-[#E5A93C]">Home</Link></li>
+              <li><Link to="/about" className="transition-colors hover:text-[#E5A93C]">About</Link></li>
+              <li><Link to="/services" className="transition-colors hover:text-[#E5A93C]">All Services</Link></li>
+              <li><Link to="/location" className="transition-colors hover:text-[#E5A93C]">Delivery Locations</Link></li>
+              <li><Link to="/faq" className="transition-colors hover:text-[#E5A93C]">FAQ</Link></li>
+              <li><Link to="/blog" className="transition-colors hover:text-[#E5A93C]">Blog</Link></li>
+              <li><Link to="/faq" className="transition-colors hover:text-[#E5A93C]">Delivery Policy</Link></li>
+              <li><Link to="/faq" className="transition-colors hover:text-[#E5A93C]">Refund Policy</Link></li>
+              <li><Link to="/about" className="transition-colors hover:text-[#E5A93C]">Privacy Policy</Link></li>
             </ul>
           </div>
 
@@ -27,14 +64,17 @@ export default function Footer() {
               Top Services
             </h3>
             <ul className="mt-3 space-y-1.5 text-xs text-[#5C6B73]">
-              <li>Homemade Breakfast Delivery</li>
-              <li>Lunch Delivery</li>
-              <li>Dinner Delivery</li>
-              <li>Pure Veg Meals & Non-Veg Meals</li>
-              <li>Weekly & Monthly Meal Plans</li>
-              <li>Office Lunch & Corporate Catering</li>
-              <li>Birthday, Party & Festival Catering</li>
-              <li>Healthy Diet & Kids Meals</li>
+              {TOP_SERVICES.map((service) => (
+                <li key={service}>
+                  <Link
+                    to="/services"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="transition-colors hover:text-[#E5A93C]"
+                  >
+                    {service}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -43,11 +83,20 @@ export default function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0E7C7B]">
               Delivery Areas
             </h3>
-            <p className="mt-3 text-xs leading-relaxed text-[#5C6B73]">
-              Saravanampatti, Kalapatti, Peelamedu, RS Puram, Vadavalli, Mallumichampatti,
-              Ramanathapuram, Nanjundapuram, Vellalore, Chettipalayam, Podanur, Sundarapuram,
-              Kuniyamuthur, Madukkarai, Kurichi, SIDCO Kurichi.
-            </p>
+            <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1.5 text-xs text-[#5C6B73]">
+              {DELIVERY_AREAS.map((area, idx) => (
+                <span key={area}>
+                  <Link
+                    to={`/location?area=${encodeURIComponent(area)}`}
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="transition-colors hover:text-[#E5A93C]"
+                  >
+                    {area}
+                  </Link>
+                  {idx < DELIVERY_AREAS.length - 1 ? "," : ""}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Contact Us */}
@@ -55,11 +104,30 @@ export default function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0E7C7B]">
               Contact Us
             </h3>
-            <ul className="mt-3 space-y-1.5 text-xs text-[#5C6B73]">
-              <li>No. 42, Green Valley Layout, Peelamedu, Coimbatore - 641004</li>
-              <li>+91 98765 43210</li>
-              <li>support@tiffinloop.in</li>
-              <li>@tiffinloop_cbe</li>
+            <ul className="mt-3 space-y-2.5 text-xs text-[#5C6B73]">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
+                <span>No. 42, Green Valley Layout, Peelamedu, Coimbatore - 641004</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
+                <a href="tel:+919876543210" className="transition-colors hover:text-[#E5A93C]">
+                  +91 98765 43210
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
+                <a
+                  href="mailto:support@tiffinloop.in"
+                  className="transition-colors hover:text-[#E5A93C]"
+                >
+                  support@tiffinloop.in
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
+                <span>@tiffinloop_cbe</span>
+              </li>
             </ul>
           </div>
         </div>
