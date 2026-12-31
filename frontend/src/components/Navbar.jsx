@@ -25,13 +25,13 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-[#1f3a2e] bg-[#14261E] text-white shadow-sm dark:border-slate-800 dark:bg-[#0D1411]">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-y-3 px-6 py-3.5">
-        <Link to="/" className="flex items-center gap-2.5 no-underline">
+        <Link to="/" className="flex flex-col items-center justify-center gap-1 text-center no-underline">
           <img
             src="/imagelogo.png.png"
             alt="TiffinLoop logo"
             className="h-10 w-10 shrink-0 rounded-full bg-[#FAF7F2] p-1 object-contain ring-2 ring-[#E5A93C]/60 shadow-sm"
           />
-          <div className="flex flex-col">
+          <div className="flex flex-col items-center">
             <h1 className="font-display flex items-baseline gap-1 text-[22px] font-bold leading-[22px] tracking-[-0.55px]">
               <span className="text-white">Tiffin</span>
               <span className="text-[#2DD4BF]">Loop</span>
